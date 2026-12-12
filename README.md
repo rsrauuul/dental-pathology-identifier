@@ -1,3 +1,11 @@
+---
+title: DentaScan AI
+emoji: 🦷
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 7860
+---
 # Dental Radiograph Pathology Identifier
 
 Detects **Impacted teeth, Caries, Periapical Lesions and Deep Caries** in panoramic dental X-rays using YOLOv8, and tests whether adding a **CBAM attention module** improves detection. Includes a web app (DentaScan AI) that shows both models side by side.

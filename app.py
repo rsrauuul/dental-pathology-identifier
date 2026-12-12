@@ -98,7 +98,3 @@ async def detect(file: UploadFile = File(...)):
 
 
 app.mount("/samples", StaticFiles(directory="samples"), name="samples")
-
-if __name__ == "__main__":
-    print("App chalu: http://127.0.0.1:8000")
-    uvicorn.run(app, host="127.0.0.1", port=8000)
