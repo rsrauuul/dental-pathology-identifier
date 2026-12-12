@@ -1,0 +1,8 @@
+path: C:/Users/USER/OneDrive/Desktop/dental_project/yolo_data
+train: images/train
+val: images/val
+names:
+  0: Impacted
+  1: Caries
+  2: Periapical Lesion
+  3: Deep Caries

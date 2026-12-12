@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DentaScan AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#060a13;--card:rgba(255,255,255,.045);--line:rgba(255,255,255,.09);--text:#e8edf6;--mute:#8b97ad;--a1:#2dd4bf;--a2:#6366f1}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(900px 500px at 8% -10%,rgba(45,212,191,.2),transparent 60%),
+ radial-gradient(800px 500px at 100% 0%,rgba(99,102,241,.22),transparent 60%),
+ radial-gradient(700px 500px at 50% 115%,rgba(236,72,153,.12),transparent 60%)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px 40px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;flex-wrap:wrap;gap:12px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--a1),var(--a2));display:grid;place-items:center;font-size:22px;box-shadow:0 8px 26px rgba(45,212,191,.3)}
+.brand h1{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+.brand span{font-size:.75rem;color:var(--mute)}
+.badge{font-size:.72rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:var(--card)}
+.hero{padding:10px 0 22px}
+.hero h2{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;background:linear-gradient(90deg,#fff,#7dd3fc 50%,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);margin-top:10px;max-width:640px}
+.tabs{display:inline-flex;gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:20px}
+.tab{border:0;background:transparent;color:var(--mute);padding:10px 18px;border-radius:10px;font:600 .88rem Inter,sans-serif;cursor:pointer;transition:.2s}
+.tab.active{background:rgba(255,255,255,.1);color:#fff}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:20px}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.side{display:flex;flex-direction:column;gap:18px;position:sticky;top:16px}
+@media(max-width:900px){.side{position:static}}
+.lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:10px;font-weight:600;display:flex;justify-content:space-between}
+.drop{border:2px dashed rgba(255,255,255,.18);border-radius:18px;padding:30px 16px;text-align:center;cursor:pointer;transition:.25s}
+.drop:hover,.drop.over{border-color:var(--a1);background:rgba(45,212,191,.07);transform:translateY(-2px)}
+.drop .ic{font-size:2rem;margin-bottom:8px}
+.drop b{display:block;margin-bottom:4px}
+.drop small{color:var(--mute)}
+.seg{display:flex;background:rgba(255,255,255,.05);border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mute);padding:9px 6px;border-radius:9px;font:600 .82rem Inter,sans-serif;cursor:pointer;transition:.2s}
+.seg button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#04121a;font-weight:700}
+input[type=range]{width:100%;accent-color:var(--a1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-size:.8rem;user-select:none;transition:.2s}
+.chip i{width:10px;height:10px;border-radius:50%}
+.chip b{color:var(--mute);font-weight:600}
+.chip.off{opacity:.35}
+.samples{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.samples img{width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer;transition:.2s}
+.samples img:hover{transform:scale(1.06);border-color:var(--a1)}
+.empty{min-height:460px;display:grid;place-items:center;text-align:center;color:var(--mute)}
+.empty .big{font-size:3.4rem;margin-bottom:12px;filter:drop-shadow(0 8px 24px rgba(45,212,191,.4))}
+.summary{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.summary span{padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.85rem}
+.summary b{color:var(--a1);margin-right:6px}
+.views{display:grid;gap:18px}
+.views.two{grid-template-columns:1fr 1fr}
+@media(max-width:1100px){.views.two{grid-template-columns:1fr}}
+.view{animation:up .5s ease both}
+.vh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.vt{font-weight:700}
+.vs{font-size:.75rem;color:var(--mute)}
+.count{font-size:1.6rem;font-weight:800;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dl{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);padding:7px 12px;border-radius:10px;font:600 .75rem Inter,sans-serif;cursor:pointer}
+.dl:hover{background:rgba(255,255,255,.12)}
+canvas{width:100%;height:auto;border-radius:14px;display:block;background:#000}
+.list{margin-top:14px}
+.row{display:grid;grid-template-columns:12px 1fr 90px 44px;gap:10px;align-items:center;padding:8px 0;font-size:.85rem;border-top:1px solid var(--line)}
+.row i{width:10px;height:10px;border-radius:50%}
+.row em{font-style:normal;color:var(--mute);text-align:right;font-size:.8rem}
+.bar{height:6px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden}
+.bar u{display:block;height:100%;border-radius:9px;text-decoration:none}
+.none{color:var(--mute);font-size:.88rem;padding:10px 0}
+.loading{text-align:center;color:var(--mute)}
+.loading p{margin-top:14px}
+.scanning{position:relative;overflow:hidden;border-radius:14px}
+.scanning img{width:100%;display:block;filter:brightness(.65)}
+.scan{position:absolute;left:0;right:0;height:70px;top:-70px;background:linear-gradient(180deg,transparent,rgba(45,212,191,.6),transparent);animation:sc 1.5s linear infinite}
+@keyframes sc{to{top:100%}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mrow{display:grid;grid-template-columns:110px 1fr 84px;gap:16px;align-items:center;margin:20px 0}
+@media(max-width:600px){.mrow{grid-template-columns:1fr}}
+.mn{font-weight:700}
+.bar2{position:relative;height:34px;border-radius:10px;background:rgba(255,255,255,.05);overflow:hidden;margin:5px 0}
+.bar2 u{position:absolute;inset:0 auto 0 0;width:0;border-radius:10px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar2.g u{background:linear-gradient(90deg,#475569,#64748b)}
+.bar2.t u{background:linear-gradient(90deg,#0d9488,var(--a1))}
+.bar2 span{position:relative;z-index:1;padding:0 12px;line-height:34px;font-size:.82rem;font-weight:600}
+.delta{text-align:center;padding:8px;border-radius:10px;font-weight:800}
+.delta.up{background:rgba(34,197,94,.18);color:#4ade80}
+.delta.down{background:rgba(239,68,68,.18);color:#f87171}
+.verdict{margin-top:22px;background:linear-gradient(90deg,rgba(45,212,191,.12),rgba(99,102,241,.12))}
+.verdict h3{margin-bottom:8px}
+.verdict p{color:var(--mute);font-size:.9rem;line-height:1.6}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.info div{padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:.85rem}
+.info small{display:block;color:var(--mute);margin-bottom:4px}
+footer{text-align:center;color:var(--mute);font-size:.78rem;margin-top:34px}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="logo">🦷</div><div><h1>DentaScan AI</h1><span>Dental Radiograph Pathology Identifier</span></div></div>
+    <div class="badge">Research use only, not for medical diagnosis</div>
+  </header>
+
+  <div class="hero">
+    <h2>Upload Panoramic X-ray<br>AI will detect pathologies</h2>
+    <p>YOLOv8 baseline and CBAM attention model, cpmpare both results at once.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-t="detect">🔍 Detect</button>
+    <button class="tab" data-t="compare">📊 Model Comparison</button>
+  </div>
+
+  <section id="tab-detect">
+    <div class="layout">
+      <aside class="side">
+        <div class="glass">
+          <div class="lbl">X-ray image</div>
+          <div class="drop" id="drop">
+            <div class="ic">📤</div>
+            <b>drag & drop here</b>
+            <small>or click to select (PNG / JPG)</small>
+          </div>
+          <input type="file" id="file" accept="image/*" hidden>
+          <div id="samplesBox" style="display:none;margin-top:16px">
+            <div class="lbl">Sample X-rays</div>
+            <div class="samples" id="samples"></div>
+          </div>
+        </div>
+        <div class="glass">
+          <div class="lbl">Model view</div>
+          <div class="seg" id="seg"></div>
+          <div class="lbl" style="margin-top:20px">Confidence threshold <span id="cv">25%</span></div>
+          <input type="range" id="conf" min="5" max="90" value="25">
+          <div class="lbl" style="margin-top:20px">Pathologies</div>
+          <div class="chips" id="chips"></div>
+        </div>
+      </aside>
+
+      <section>
+        <div class="glass empty" id="empty"><div><div class="big">🩻</div><b style="color:#fff">No X-ray selected</b><br>Upload image from left Side or select a sample</div></div>
+        <div id="stage" style="display:none">
+          <div class="summary" id="summary"></div>
+          <div class="views one" id="views"></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section id="tab-compare" style="display:none">
+    <div class="glass">
+      <div class="lbl">Validation set performance (141 images)</div>
+      <div id="metrics"></div>
+      <div class="info">
+        <div><small>Dataset</small>DENTEX panoramic X-rays</div>
+        <div><small>Classes</small>Impacted, Caries, Periapical Lesion, Deep Caries</div>
+        <div><small>Baseline</small>YOLOv8n (pretrained)</div>
+        <div><small>Proposed</small>YOLOv8n + CBAM attention</div>
+        <div><small>Training</small>50 epochs, 640px, batch 16, seed 42</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Made for academic research. not for medical diagnosis</footer>
+</div>
+
+<script>
+const COLORS={"Impacted":"#a78bfa","Caries":"#fbbf24","Periapical Lesion":"#f87171","Deep Caries":"#22d3ee"};
+const CLASSES=Object.keys(COLORS);
+const $=s=>document.querySelector(s);
+const S={img:null,data:null,mode:"compare",conf:0.25,off:new Set(),models:[]};
+const short=k=>k==="cbam"?"CBAM":"Baseline";
+
+async function init(){
+  const info=await (await fetch("/api/info")).json();
+  S.models=info.models;
+  const seg=$("#seg"); seg.innerHTML="";
+  if(!S.models.length){seg.innerHTML="<div class='none'>Koi trained model nahi mila (runs folder check karo)</div>";return;}
+  const opts=[];
+  if(S.models.length>1) opts.push(["compare","Compare"]);
+  S.models.forEach(m=>opts.push([m.key,short(m.key)]));
+  S.mode=opts[0][0];
+  opts.forEach(([k,l])=>{
+    const b=document.createElement("button"); b.textContent=l; if(k===S.mode) b.className="on";
+    b.onclick=()=>{S.mode=k;[...seg.children].forEach(x=>x.classList.toggle("on",x===b));render();};
+    seg.appendChild(b);
+  });
+  const cw=$("#chips");
+  CLASSES.forEach(n=>{
+    const c=document.createElement("div"); c.className="chip";
+    c.innerHTML=`<i style="background:${COLORS[n]}"></i>${n}<b id="cnt-${n.replace(/ /g,"_")}"></b>`;
+    c.onclick=()=>{S.off.has(n)?S.off.delete(n):S.off.add(n);c.classList.toggle("off");render();};
+    cw.appendChild(c);
+  });
+  buildMetrics(); loadSamples();
+}
+
+function shownKeys(){return S.mode==="compare"?S.models.map(m=>m.key):[S.mode];}
+function visible(d){return d.filter(x=>x.conf>=S.conf&&!S.off.has(x.name));}
+
+function draw(cv,dets){
+  const W=S.img.naturalWidth,H=S.img.naturalHeight; cv.width=W; cv.height=H;
+  const ctx=cv.getContext("2d"); ctx.drawImage(S.img,0,0);
+  const lw=Math.max(3,W/600), fs=Math.max(16,W/70);
+  ctx.font=`600 ${fs}px Inter,sans-serif`; ctx.textBaseline="top";
+  dets.forEach(d=>{
+    const [x1,y1,x2,y2]=d.box, x=x1*W,y=y1*H,w=(x2-x1)*W,h=(y2-y1)*H, c=COLORS[d.name]||"#fff";
+    ctx.strokeStyle=c; ctx.lineWidth=lw; ctx.strokeRect(x,y,w,h);
+    const t=`${d.name} ${Math.round(d.conf*100)}%`, tw=ctx.measureText(t).width+fs*.8, th=fs*1.5;
+    const ty=y-th<0?y:y-th;
+    ctx.fillStyle=c; ctx.fillRect(x,ty,tw,th);
+    ctx.fillStyle="#04121a"; ctx.fillText(t,x+fs*.4,ty+fs*.25);
+  });
+}
+
+function render(){
+  if(!S.data) return;
+  const box=$("#views"); box.innerHTML="";
+  const keys=shownKeys(); box.className="views "+(keys.length>1?"two":"one");
+  const summary=[];
+  keys.forEach(k=>{
+    const m=S.models.find(x=>x.key===k), r=S.data.results[k];
+    const dets=visible(r.detections).sort((a,b)=>b.conf-a.conf);
+    summary.push(`<span><b>${short(k)}</b>${dets.length} findings</span>`);
+    const card=document.createElement("div"); card.className="glass view";
+    card.innerHTML=`<div class="vh"><div><div class="vt">${m.label}</div><div class="vs">${r.ms} ms</div></div>
+      <div style="display:flex;gap:12px;align-items:center"><button class="dl">⬇ Save</button><div class="count">${dets.length}</div></div></div>
+      <canvas></canvas><div class="list"></div>`;
+    box.appendChild(card);
+    const cv=card.querySelector("canvas"); draw(cv,dets);
+    card.querySelector(".dl").onclick=()=>{const a=document.createElement("a");a.download=k+"_result.png";a.href=cv.toDataURL("image/png");a.click();};
+    card.querySelector(".list").innerHTML=dets.length?dets.slice(0,10).map(d=>
+      `<div class="row"><i style="background:${COLORS[d.name]}"></i><span>${d.name}</span><div class="bar"><u style="width:${d.conf*100}%;background:${COLORS[d.name]}"></u></div><em>${Math.round(d.conf*100)}%</em></div>`).join("")
+      :`<div class="none">Is threshold par kuch detect nahi hua. Slider kam karke dekho.</div>`;
+  });
+  $("#summary").innerHTML=summary.join("");
+  const first=S.data.results[keys[0]].detections.filter(d=>d.conf>=S.conf);
+  CLASSES.forEach(n=>{$("#cnt-"+n.replace(/ /g,"_")).textContent=" "+first.filter(d=>d.name===n).length;});
+}
+
+async function handleFile(file){
+  const url=URL.createObjectURL(file), img=new Image();
+  await new Promise(r=>{img.onload=r;img.src=url;});
+  S.img=img; S.data=null;
+  $("#empty").style.display="none"; $("#stage").style.display="block";
+  $("#summary").innerHTML="";
+  $("#views").className="views one";
+  $("#views").innerHTML=`<div class="glass loading"><div class="scanning"><img src="${url}"><div class="scan"></div></div><p>AI X-ray analyze kar raha hai…</p></div>`;
+  const fd=new FormData(); fd.append("file",file);
+  try{
+    const res=await fetch("/api/detect",{method:"POST",body:fd});
+    if(!res.ok) throw new Error(await res.text());
+    S.data=await res.json(); render();
+  }catch(e){$("#views").innerHTML=`<div class="glass none">Error: ${e.message}</div>`;}
+}
+
+async function loadSamples(){
+  const list=await (await fetch("/api/samples")).json(); if(!list.length) return;
+  $("#samplesBox").style.display="block"; const w=$("#samples");
+  list.forEach(n=>{
+    const im=document.createElement("img"); im.src="/samples/"+encodeURIComponent(n); im.title=n;
+    im.onclick=async()=>{const b=await (await fetch(im.src)).blob(); handleFile(new File([b],n,{type:b.type}));};
+    w.appendChild(im);
+  });
+}
+
+function buildMetrics(){
+  const b=S.models.find(m=>m.key==="baseline"), c=S.models.find(m=>m.key==="cbam"), root=$("#metrics");
+  if(!b||!b.metrics){root.innerHTML="<div class='none'>Metrics training poori hone ke baad dikhenge.</div>";return;}
+  const names=["Precision","Recall","mAP50","mAP50-95"]; let html="";
+  names.forEach((n,i)=>{
+    const bv=b.metrics[i], cv=c&&c.metrics?c.metrics[i]:null, d=cv!==null?cv-bv:null;
+    html+=`<div class="mrow"><div class="mn">${n}</div><div>
+      <div class="bar2 g"><u data-w="${bv*100}"></u><span>Baseline ${bv.toFixed(3)}</span></div>
+      ${cv!==null?`<div class="bar2 t"><u data-w="${cv*100}"></u><span>CBAM ${cv.toFixed(3)}</span></div>`:""}</div>
+      ${d!==null?`<div class="delta ${d>=0?"up":"down"}">${d>=0?"+":""}${d.toFixed(3)}</div>`:"<div></div>"}</div>`;
+  });
+  if(c&&c.metrics){
+    const d=c.metrics[2]-b.metrics[2];
+    const t=d>0.005?`CBAM ne mAP50 mein ${d.toFixed(3)} ka sudhaar dikhaya.`
+      :d<-0.005?`Is setup mein CBAM ne improve nahi kiya. Baseline mAP50 mein ${(-d).toFixed(3)} aage raha.`
+      :`Dono models ka performance lagbhag barabar raha.`;
+    html+=`<div class="glass verdict"><h3>Result</h3><p>${t} Dono models ka data, epochs, image size aur seed same the, isliye comparison fair hai.</p></div>`;
+  }
+  root.innerHTML=html;
+}
+function animateBars(){document.querySelectorAll(".bar2 u").forEach(u=>{u.style.width="0";requestAnimationFrame(()=>requestAnimationFrame(()=>{u.style.width=u.dataset.w+"%";}));});}
+
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===t));
+  $("#tab-detect").style.display=t.dataset.t==="detect"?"block":"none";
+  $("#tab-compare").style.display=t.dataset.t==="compare"?"block":"none";
+  if(t.dataset.t==="compare") animateBars();
+});
+$("#conf").oninput=e=>{S.conf=e.target.value/100;$("#cv").textContent=e.target.value+"%";render();};
+const drop=$("#drop"),fi=$("#file");
+drop.onclick=()=>fi.click();
+fi.onchange=()=>fi.files[0]&&handleFile(fi.files[0]);
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)handleFile(f);});
+init();
+</script>
+</body>
+</html>

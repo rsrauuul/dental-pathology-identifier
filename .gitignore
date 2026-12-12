@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+dentex_raw/
+yolo_data/
+*.zip
+*.pt
+!runs/**/weights/best.pt
+runs/**/train_batch*.jpg
