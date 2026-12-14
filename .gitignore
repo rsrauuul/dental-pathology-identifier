@@ -6,3 +6,4 @@ yolo_data/
 *.pt
 !runs/**/weights/best.pt
 runs/**/train_batch*.jpg
+runs/**/*.onnx
